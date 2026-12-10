@@ -17,7 +17,7 @@ support, SLA, or hosted service behind it. The maintainers help when they can.
 ## Where to ask
 
 - **Questions / how-to / "is this expected?":** open a
-  [GitHub Discussion or issue](https://github.com/F-e-u-e-r/tailscale-ai-egress/issues)
+  [GitHub Discussion or issue](https://github.com/S-E-C-C/tailscale-network-control/issues)
   using the question template.
 - **Bug reports:** open a GitHub issue using the bug template. Include the
   `--json` diagnostics, your OS and Tailscale version, the provider, and the

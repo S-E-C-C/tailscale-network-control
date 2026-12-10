@@ -34,10 +34,10 @@ superset of `default-ai-domains.json` (a unit test enforces this).
 
 ## Historical identifiers (compatibility)
 
-The public-facing project name is being updated to **Tailscale Network Control**, but this
-file's name (`default-ai-domains.json`) and related identifiers — the
-`AI_EGRESS_DOMAINS_FILE` environment variable, the `tag:ai-egress-*` connector tags, the
-`AI-Egress-*` connector name, and the `tailscale-ai-egress` repository URL — intentionally
-keep the historical `tailscale-ai-egress` name. They are load-bearing for existing installs,
-scripts, tests, and upgrade paths and are **not** renamed for cosmetic consistency. See
-[docs/Stability.md](../docs/Stability.md).
+The public-facing project name has been changed to **Tailscale Network Control**
+(repository `S-E-C-C/tailscale-network-control`), but this file's name
+(`default-ai-domains.json`) and related identifiers — the `AI_EGRESS_DOMAINS_FILE`
+environment variable, the `tag:ai-egress-*` connector tags, and the `AI-Egress-*` connector
+name — intentionally keep the historical `ai-egress` name. They are load-bearing for existing
+installs, scripts, tests, and upgrade paths and are **not** renamed for cosmetic consistency.
+See [docs/Stability.md](../docs/Stability.md).

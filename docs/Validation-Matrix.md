@@ -24,8 +24,8 @@ You can collect the two JSON artifacts with:
 ```bash
 VPS_SSH=user@connector-host \
 CLIENT_SSH=user@client-device \
-VPS_REPO_DIR=/path/to/tailscale-ai-egress \
-CLIENT_REPO_DIR=/path/to/tailscale-ai-egress \
+VPS_REPO_DIR=/path/to/tailscale-network-control \
+CLIENT_REPO_DIR=/path/to/tailscale-network-control \
 ./scripts/validation-e2e.sh
 ```
 

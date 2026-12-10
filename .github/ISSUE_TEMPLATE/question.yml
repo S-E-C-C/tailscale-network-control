@@ -6,8 +6,8 @@ body:
     attributes:
       value: |
         Many questions are answered in
-        [docs/Troubleshooting.md](https://github.com/F-e-u-e-r/tailscale-ai-egress/blob/main/docs/Troubleshooting.md) and
-        [SUPPORT.md](https://github.com/F-e-u-e-r/tailscale-ai-egress/blob/main/SUPPORT.md). Please skim those first.
+        [docs/Troubleshooting.md](https://github.com/S-E-C-C/tailscale-network-control/blob/main/docs/Troubleshooting.md) and
+        [SUPPORT.md](https://github.com/S-E-C-C/tailscale-network-control/blob/main/SUPPORT.md). Please skim those first.
         Do not paste secrets.
   - type: textarea
     id: question

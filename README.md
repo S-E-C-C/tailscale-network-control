@@ -2,7 +2,7 @@
 
 Languages: English | [繁體中文（香港）](README.zh-HK.md)
 
-[![CI](https://github.com/F-e-u-e-r/tailscale-ai-egress/actions/workflows/ci.yml/badge.svg)](https://github.com/F-e-u-e-r/tailscale-ai-egress/actions/workflows/ci.yml)
+[![CI](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml/badge.svg)](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.4.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20POSIX%20shell-lightgrey)
@@ -27,16 +27,19 @@ The bundled AI-service domain policy is an **example only** — see
 [Example domain policy](#example-domain-policy-ai-services). The routing, failover, and
 monitoring mechanisms are domain-agnostic — this is a general selective-routing toolkit —
 though its defaults and historical identifiers remain AI-named for compatibility (see the
-proposed-name note below).
+project-name note below).
 
-> **Proposed name.** The public-facing name is being updated to **Tailscale Network
-> Control** (proposed repository name `tailscale-network-control`) to reflect this broader
-> scope. The project is still published from the `tailscale-ai-egress` repository, and
-> several internal identifiers — service tags (`tag:ai-egress-*`), the default connector
-> name (`AI-Egress-*`), state/install paths, the `AI_EGRESS_DOMAINS_FILE` environment
-> variable, `--version` strings, and the GitHub repository URL — intentionally keep the
-> historical `tailscale-ai-egress` name for compatibility. Clone and download commands
-> below use that historical name because it is the real repository URL.
+> **Project name.** The project has been renamed to **Tailscale Network Control** and is
+> now published at
+> [`S-E-C-C/tailscale-network-control`](https://github.com/S-E-C-C/tailscale-network-control)
+> to reflect this broader scope; the clone and download commands below use that current
+> repository (GitHub redirects the former `F-e-u-e-r/tailscale-ai-egress` path). Several
+> internal, runtime, and compatibility-sensitive identifiers intentionally keep the
+> historical `ai-egress` name so existing installs keep working: service tags
+> (`tag:ai-egress-*`), the default connector name (`AI-Egress-*`), state/install paths
+> (e.g. `/opt/tailscale-ai-egress`, `/etc/sysctl.d/99-tailscale-ai-egress.conf`), the
+> `AI_EGRESS_DOMAINS_FILE` environment variable, `--version` strings, and the
+> `tailscale-ai-egress-<version>.tar.gz` release-artifact name.
 
 > **Project status.** This repository is being prepared for archival and is no longer
 > planned for active feature development. It remains useful as a reference
@@ -52,8 +55,8 @@ proposed-name note below).
 If you just want the recommended setup on a fresh VPS:
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./bootstrap.sh
 ```
 
@@ -185,13 +188,13 @@ Cost and latency depend on your VPS region, bandwidth allowance, and Tailscale p
 
 ## Quick Start
 
-On a fresh Linux VPS (Ubuntu, Debian, Fedora, CentOS, or Alpine), clone the published repo. This README assumes the repo is published at `F-e-u-e-r/tailscale-ai-egress`:
+On a fresh Linux VPS (Ubuntu, Debian, Fedora, CentOS, or Alpine), clone the published repo. This README assumes the repo is published at `S-E-C-C/tailscale-network-control`:
 
 > **Alpine:** run `apk add bash git` first — the scripts are Bash and Alpine ships only BusyBox `ash`.
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./bootstrap.sh
 ```
 
@@ -237,15 +240,15 @@ On your client device, clone this repo or download check-client-routes.sh, then 
 From a client device in the same tailnet, run:
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./check-client-routes.sh
 ```
 
 Or download only the client checker:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/F-e-u-e-r/tailscale-ai-egress/main/check-client-routes.sh
+curl -fsSLO https://raw.githubusercontent.com/S-E-C-C/tailscale-network-control/main/check-client-routes.sh
 chmod +x check-client-routes.sh
 ./check-client-routes.sh
 ```
@@ -492,4 +495,4 @@ See [SECURITY.md](SECURITY.md) for the full security model. Highlights:
 - Project: [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [PRIVACY](PRIVACY.md) · [SUPPORT](SUPPORT.md) · [CONTRIBUTING](CONTRIBUTING.md) · [LICENSE](LICENSE).
 - Release process: [docs/Release-Checklist.md](docs/Release-Checklist.md) · [docs/Validation-Matrix.md](docs/Validation-Matrix.md).
 
-**Forking:** the published commands use `F-e-u-e-r/tailscale-ai-egress`. If you fork or rename the repo, update `README.md`, `docs/`, and `install.sh` together.
+**Forking:** the published commands use `S-E-C-C/tailscale-network-control`. If you fork or rename the repo, update `README.md`, `docs/`, and `install.sh` together.

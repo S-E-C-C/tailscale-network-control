@@ -118,7 +118,7 @@ tailscale status | grep ai-egress-jp
 For lightweight server-side monitoring, run diagnostics from cron and send the output to your normal alerting or log collection path:
 
 ```cron
-*/5 * * * * cd /path/to/tailscale-ai-egress && ./diagnose.sh >/var/log/tailscale-ai-egress-diagnose.log 2>&1
+*/5 * * * * cd /path/to/tailscale-network-control && ./diagnose.sh >/var/log/tailscale-ai-egress-diagnose.log 2>&1
 ```
 
 For production use, pair this with provider-level monitoring for VPS reachability, bandwidth quota, and disk space. Tailscale failover helps with connector availability, but it does not replace VPS health or billing/quota alerts.
@@ -135,7 +135,7 @@ PRIMARY_CONNECTOR=ai-egress-jp-web-01 FALLBACK_CONNECTOR=ai-egress-jp-aws-01 \
 Exit status is `0` when both connectors are online and reachable and `1` when degraded, so it suits cron alerting:
 
 ```cron
-*/5 * * * * cd /path/to/tailscale-ai-egress && ./monitor-connectors.sh --once >>/var/log/tailscale-ai-egress-monitor.log 2>&1
+*/5 * * * * cd /path/to/tailscale-network-control && ./monitor-connectors.sh --once >>/var/log/tailscale-ai-egress-monitor.log 2>&1
 ```
 
 ## Advanced Mode: Distinct-Tag Active Connector Switch (Model B)

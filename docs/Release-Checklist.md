@@ -144,6 +144,13 @@ runs:
         --source-ref refs/tags/v<version> --hostname github.com
       ```
 
+      > The `--repo` and `--signer-workflow` values intentionally keep the historical
+      > `F-e-u-e-r/tailscale-ai-egress` identity: the published v1.4.0 build-provenance
+      > attestation was signed under that name, so verification must assert it even though
+      > the repository is now `S-E-C-C/tailscale-network-control` (GitHub redirects the old
+      > path). The `tailscale-ai-egress-<version>.tar.gz` asset name is likewise the
+      > published release-artifact name.
+
 ## 12. Post-release
 
 - [ ] Confirm the `## [Unreleased]` section is back to empty for the next cycle.

@@ -20,7 +20,7 @@ Please do not open a public issue for security problems.
 
 Report privately using GitHub's **"Report a vulnerability"** flow:
 
-- https://github.com/F-e-u-e-r/tailscale-ai-egress/security/advisories/new
+- https://github.com/S-E-C-C/tailscale-network-control/security/advisories/new
 
 When reporting, include:
 

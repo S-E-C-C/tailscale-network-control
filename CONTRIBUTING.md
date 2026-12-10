@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for your interest in improving the Tailscale Network Control toolkit (the
-`tailscale-ai-egress` repository).
+`tailscale-network-control` repository).
 This project favors stability and trust over feature count, so contributions are
 reviewed with that bias.
 
@@ -101,8 +101,8 @@ the full local QA suite, install the same tools CI uses. You need:
 - Optional: a POSIX environment for running the shell scripts.
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 python3 -m pip install ruff==0.9.10 mypy==1.15.0 'coverage[toml]==7.6.10'
 ```
 
