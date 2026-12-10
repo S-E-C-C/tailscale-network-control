@@ -2,7 +2,7 @@
 
 語言：[English](README.md) | 繁體中文（香港）
 
-[![CI](https://github.com/F-e-u-e-r/tailscale-ai-egress/actions/workflows/ci.yml/badge.svg)](https://github.com/F-e-u-e-r/tailscale-ai-egress/actions/workflows/ci.yml)
+[![CI](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml/badge.svg)](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.4.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20POSIX%20shell-lightgrey)
@@ -15,9 +15,9 @@
 
 Tailscale 本身已提供裝置之間的安全私人存取——例如 Tailscale SSH、經 tailnet 的 macOS Screen Sharing，以及其他私人服務。本工具組**並不**實作或管理 SSH、Screen Sharing 或 VNC；它在同一個 tailnet 上、於這些服務**旁邊**加上一層選擇性對外出口，不會接觸這些點對點服務。它會設定一台 Tailscale **App Connector**，套用**選擇性 domain 路由政策**（只有你選定的 domains 使用 VPS 出口 IP，其餘流量留在本地網絡或你慣用的 exit node）、提供**有序、健康感知的 exit-node failover**，以及一個 fail-closed、由操作者觸發的 connector pool 切換（與 Tailscale 原生的 connector 上線／離線 HA 並行），並回報 **connector 健康與網絡用量**（相容 Prometheus）。
 
-隨附的 AI 服務 domain 政策僅屬**範例**——見[範例 domain 政策](#example-domain-policy-ai-services)。路由、failover 與監察機制與 domain 無關——這是一個通用的選擇性路由工具組——但其預設值與歷史識別碼為相容而保留 AI 命名（見下方建議名稱說明）。
+隨附的 AI 服務 domain 政策僅屬**範例**——見[範例 domain 政策](#example-domain-policy-ai-services)。路由、failover 與監察機制與 domain 無關——這是一個通用的選擇性路由工具組——但其預設值與歷史識別碼為相容而保留 AI 命名（見下方專案名稱說明）。
 
-> **建議名稱。** 為反映更廣闊的範圍，對外名稱正更新為 **Tailscale Network Control**（建議 repository 名稱 `tailscale-network-control`）。本專案仍由 `tailscale-ai-egress` repository 發佈，部分內部識別碼——service tags（`tag:ai-egress-*`）、預設 connector 名稱（`AI-Egress-*`）、狀態／安裝路徑、`AI_EGRESS_DOMAINS_FILE` 環境變數、`--version` 字串，以及 GitHub repository URL——刻意保留歷史名稱 `tailscale-ai-egress` 以維持相容。下方的 clone 與下載指令使用該歷史名稱，因為那是真正的 repository URL。
+> **專案名稱。** 本專案已更名為 **Tailscale Network Control**，並改於 [`S-E-C-C/tailscale-network-control`](https://github.com/S-E-C-C/tailscale-network-control) 發佈，以反映更廣闊的範圍；下方的 clone 與下載指令均使用此 repository（GitHub 會把舊的 `F-e-u-e-r/tailscale-ai-egress` 路徑自動轉址）。部分內部、執行期與相容性相關的識別碼刻意保留歷史 `ai-egress` 名稱，以確保既有安裝仍可運作：service tags（`tag:ai-egress-*`）、預設 connector 名稱（`AI-Egress-*`）、狀態／安裝路徑（例如 `/opt/tailscale-ai-egress`、`/etc/sysctl.d/99-tailscale-ai-egress.conf`）、`AI_EGRESS_DOMAINS_FILE` 環境變數、`--version` 字串，以及 release 產物名稱 `tailscale-ai-egress-<version>.tar.gz`。
 
 > **專案狀態。** 本 repository 正準備封存（archive），不再計劃主動開發新功能。它仍可作為參考實作：其已驗證的路由、failover 與監察語意依然適用，而隨附的 AI 服務 domain 政策僅屬範例。未來工作會轉向更廣闊、不限於 AI 用途的安全網絡架構。
 
@@ -28,8 +28,8 @@ Tailscale 本身已提供裝置之間的安全私人存取——例如 Tailscale
 如果你只想用建議設定，在全新 VPS 執行：
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./bootstrap.sh
 ```
 
@@ -157,13 +157,13 @@ App Connector 可理解為經 tagged Tailscale 裝置做 domain-selective routin
 
 ## Quick Start
 
-在全新 Linux VPS（Ubuntu、Debian、Fedora、CentOS 或 Alpine）clone repo。以下假設 published repo 是 `F-e-u-e-r/tailscale-ai-egress`：
+在全新 Linux VPS（Ubuntu、Debian、Fedora、CentOS 或 Alpine）clone repo。以下假設 published repo 是 `S-E-C-C/tailscale-network-control`：
 
 > **Alpine：** 先執行 `apk add bash git`——這些 script 是 Bash，而 Alpine 只內建 BusyBox `ash`。
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./bootstrap.sh
 ```
 
@@ -205,15 +205,15 @@ On your client device, clone this repo or download check-client-routes.sh, then 
 在同一個 tailnet 入面的 client 裝置執行：
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 ./check-client-routes.sh
 ```
 
 或者只下載 client checker：
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/F-e-u-e-r/tailscale-ai-egress/main/check-client-routes.sh
+curl -fsSLO https://raw.githubusercontent.com/S-E-C-C/tailscale-network-control/main/check-client-routes.sh
 chmod +x check-client-routes.sh
 ./check-client-routes.sh
 ```
@@ -442,4 +442,4 @@ AI_EGRESS_DOMAINS_FILE=/path/to/domains.txt
 - 專案：[CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [PRIVACY](PRIVACY.md) · [SUPPORT](SUPPORT.md) · [CONTRIBUTING](CONTRIBUTING.md) · [LICENSE](LICENSE)。
 - Release 流程：[docs/Release-Checklist.md](docs/Release-Checklist.md) · [docs/Validation-Matrix.md](docs/Validation-Matrix.md)。
 
-**Fork：** 已發佈的指令使用 `F-e-u-e-r/tailscale-ai-egress`。如果你 fork 或改名 repo，請一併更新 `README.md`、`docs/` 和 `install.sh`。
+**Fork：** 已發佈的指令使用 `S-E-C-C/tailscale-network-control`。如果你 fork 或改名 repo，請一併更新 `README.md`、`docs/` 和 `install.sh`。

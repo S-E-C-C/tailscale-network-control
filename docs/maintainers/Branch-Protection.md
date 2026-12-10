@@ -76,7 +76,7 @@ GitHub API requests.
 
    ```bash
    ./scripts/maintainer/apply-github-ruleset.sh \
-     --repo F-e-u-e-r/tailscale-ai-egress \
+     --repo S-E-C-C/tailscale-network-control \
      --dry-run
    ```
 
@@ -84,7 +84,7 @@ GitHub API requests.
 
    ```bash
    ./scripts/maintainer/apply-github-ruleset.sh \
-     --repo F-e-u-e-r/tailscale-ai-egress \
+     --repo S-E-C-C/tailscale-network-control \
      --check
    ```
 
@@ -102,7 +102,7 @@ the documented configuration.
 
 ```bash
 ./scripts/maintainer/apply-github-ruleset.sh \
-  --repo F-e-u-e-r/tailscale-ai-egress
+  --repo S-E-C-C/tailscale-network-control
 ```
 
 The command is idempotent:
@@ -116,7 +116,7 @@ For a repository with multiple maintainers, require one approval:
 
 ```bash
 ./scripts/maintainer/apply-github-ruleset.sh \
-  --repo F-e-u-e-r/tailscale-ai-egress \
+  --repo S-E-C-C/tailscale-network-control \
   --required-approvals 1
 ```
 

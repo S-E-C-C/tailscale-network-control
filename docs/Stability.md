@@ -83,8 +83,8 @@ The conservative, recommended install path is to clone a reviewed tag and run
 `./bootstrap.sh` directly:
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 git checkout v1.0.0
 ./bootstrap.sh
 ```

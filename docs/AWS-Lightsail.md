@@ -16,8 +16,8 @@ Networking: Public IPv4 enabled
 SSH into the VPS and run:
 
 ```bash
-git clone https://github.com/F-e-u-e-r/tailscale-ai-egress.git
-cd tailscale-ai-egress
+git clone https://github.com/S-E-C-C/tailscale-network-control.git
+cd tailscale-network-control
 REGION=JP ./bootstrap.sh
 ```
 

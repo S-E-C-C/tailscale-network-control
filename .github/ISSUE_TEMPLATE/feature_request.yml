@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before filing, please skim [docs/Stability.md](https://github.com/F-e-u-e-r/tailscale-ai-egress/blob/main/docs/Stability.md)
-        and the out-of-scope list in [CONTRIBUTING.md](https://github.com/F-e-u-e-r/tailscale-ai-egress/blob/main/CONTRIBUTING.md).
+        Before filing, please skim [docs/Stability.md](https://github.com/S-E-C-C/tailscale-network-control/blob/main/docs/Stability.md)
+        and the out-of-scope list in [CONTRIBUTING.md](https://github.com/S-E-C-C/tailscale-network-control/blob/main/CONTRIBUTING.md).
         The 1.x surface is intentionally frozen, and some categories (GUI,
         telemetry, extra proxy protocols, automatic VPS purchasing) are
         deliberately excluded.
