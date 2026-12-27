@@ -1,7 +1,15 @@
 # Stability and Compatibility (1.x)
 
-Version 1.0 freezes the product surface so the project is safe to recommend and
-depend on. This page is the contract for the 1.x series.
+> **Historical contract.** The project is archived, and v1.4.0 is the last
+> published release. This page records the compatibility rules that the 1.x
+> releases followed. It does not promise support, fixes, or compatibility with
+> current Tailscale versions or infrastructure. "Stable" and "frozen" describe
+> the commands, the JSON output, and the plan manifest schema; they do not mean
+> that the toolkit was validated in production. Live-environment validation was
+> incomplete at archival (see [Validation-Matrix.md](Validation-Matrix.md)).
+
+Version 1.0 froze the product surface so that later 1.x releases would not break
+existing use of it. This page is the contract for the 1.x series.
 
 ## Versioning
 
@@ -70,10 +78,12 @@ To keep the trust boundary small, 1.x will not add:
 - Telemetry or any project-operated server.
 - Additional proxy protocols (Shadowsocks, sing-box, Xray, etc.).
 
-## Supported platforms
+## Targeted platforms
 
-- **Server OS:** Ubuntu/Debian first. Other Linux distributions are best-effort
-  unless already verified. See [Validation-Matrix.md](Validation-Matrix.md).
+These are the platforms that 1.x targeted. None of them has a recorded passing
+run on real infrastructure. See [Validation-Matrix.md](Validation-Matrix.md).
+
+- **Server OS:** Ubuntu/Debian first. Other Linux distributions were best-effort.
 - **Client OS:** macOS (App Store or standalone Tailscale) and Linux (normal TUN
   mode, plus a userspace-networking warning path).
 
@@ -85,7 +95,7 @@ The conservative, recommended install path is to clone a reviewed tag and run
 ```bash
 git clone https://github.com/S-E-C-C/tailscale-network-control.git
 cd tailscale-network-control
-git checkout v1.0.0
+git checkout v1.4.0
 ./bootstrap.sh
 ```
 

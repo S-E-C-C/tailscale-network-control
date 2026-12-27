@@ -121,7 +121,7 @@ For lightweight server-side monitoring, run diagnostics from cron and send the o
 */5 * * * * cd /path/to/tailscale-network-control && ./diagnose.sh >/var/log/tailscale-ai-egress-diagnose.log 2>&1
 ```
 
-For production use, pair this with provider-level monitoring for VPS reachability, bandwidth quota, and disk space. Tailscale failover helps with connector availability, but it does not replace VPS health or billing/quota alerts.
+Do not rely on this check alone. Pair it with provider-level monitoring for VPS reachability, bandwidth quota, and disk space, and test failover in your own environment first: this project has no recorded live failover run (see [Validation-Matrix.md](Validation-Matrix.md)). Tailscale failover helps with connector availability, but it does not replace VPS health or billing/quota alerts.
 
 ### Connector Monitor (`monitor-connectors.sh`)
 
@@ -422,7 +422,7 @@ tailscale set --exit-node=<your-primary>
 ./failover-exit-node.sh --once
 ```
 
-iOS and Android cannot run this watcher (switch the exit node in the app); Windows is not yet supported. See [Configuration](Configuration.md) for the full list of `failover.env` settings, and the `docs/examples/` directory for ready-made systemd, OpenRC, launchd, and cron units.
+iOS and Android cannot run this watcher (switch the exit node in the app); Windows is not supported. See [Configuration](Configuration.md) for the full list of `failover.env` settings, and the `docs/examples/` directory for ready-made systemd, OpenRC, launchd, and cron units.
 
 ### Post-Switch Diagnostics With `peer-metrics`
 

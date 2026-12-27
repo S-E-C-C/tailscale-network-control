@@ -1,42 +1,44 @@
 # Support
 
-This is a community, best-effort open-source project. There is no commercial
-support, SLA, or hosted service behind it. The maintainers help when they can.
+> **This project is archived and has no active support channel.** The repository
+> is read-only, so new issues, pull requests, and comments cannot be opened, and
+> GitHub Discussions is not enabled. Nobody is committed to answering questions
+> or fixing problems, and no compatibility or security updates are promised.
 
-## Before asking for help
+This page keeps the self-help steps and records what the 1.x series targeted.
 
-1. Re-run the diagnostics and capture the JSON output:
+## Helping yourself
+
+1. Re-run the diagnostics and read the JSON output:
    ```bash
    ./diagnose.sh --json            # on the VPS connector host
    ./check-client-routes.sh --json # on the client device
    ```
 2. Read [docs/Troubleshooting.md](docs/Troubleshooting.md). Most route-coverage,
    DNS, and userspace-networking questions are answered there.
-3. Confirm your setup is in scope (see "Supported configurations" below).
+3. Check whether 1.x targeted your setup (see "Targeted configurations" below).
+4. If you need a change, make it in a fork. The code is [MIT licensed](LICENSE),
+   and [CONTRIBUTING.md](CONTRIBUTING.md) lists the local checks.
 
-## Where to ask
+## Former channels
 
-- **Questions / how-to / "is this expected?":** open a
-  [GitHub Discussion or issue](https://github.com/S-E-C-C/tailscale-network-control/issues)
-  using the question template.
-- **Bug reports:** open a GitHub issue using the bug template. Include the
-  `--json` diagnostics, your OS and Tailscale version, the provider, and the
-  exact command you ran.
-- **Feature ideas:** open an issue using the feature template. Note that the
-  1.x scope is intentionally frozen (see [docs/Stability.md](docs/Stability.md)).
-- **Security vulnerabilities:** do not open a public issue. Follow
-  [SECURITY.md](SECURITY.md).
+- **Questions, bug reports, and feature ideas** went to
+  [GitHub issues](https://github.com/S-E-C-C/tailscale-network-control/issues),
+  which are now read-only.
+- **Security vulnerabilities:** [SECURITY.md](SECURITY.md) explains what is no
+  longer available and what to do instead.
 
-## Supported configurations
+## Targeted configurations
 
-These are the configurations targeted for 1.0. Others may work but are
-best-effort. See [docs/Validation-Matrix.md](docs/Validation-Matrix.md) for the
-full matrix and the current manual validation status.
+These are the configurations that 1.0 targeted. They describe the intended
+scope, not current support, and none of them has a recorded passing run on real
+infrastructure. See [docs/Validation-Matrix.md](docs/Validation-Matrix.md) for
+the full matrix and the validation status at archival.
 
 - **Server OS:** Ubuntu/Debian first. AWS Lightsail (Ubuntu 24.04 LTS),
   WebARENA (supported Ubuntu/Debian image), and a generic Ubuntu/Debian VPS with
-  a public IPv4 are the documented provider paths. Fedora/CentOS/Alpine are
-  best-effort unless already verified in the validation matrix.
+  a public IPv4 are the documented provider paths. Fedora/CentOS/Alpine were
+  best-effort.
 - **Client OS:** macOS (App Store or standalone Tailscale) and Linux (normal TUN
   mode, plus the userspace-networking warning path).
 - **Modes:** App Connector only, same-region connector failover, exit-node
@@ -54,6 +56,5 @@ full matrix and the current manual validation status.
 
 ## Response expectations
 
-Issues and pull requests are handled on a best-effort basis with no guaranteed
-response time. Clear, reproducible reports with diagnostics attached are the
-fastest to resolve.
+None. Issues and pull requests are read-only, and no response should be expected
+through any other route.

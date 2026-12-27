@@ -1,9 +1,15 @@
 # Contributing
 
-Thanks for your interest in improving the Tailscale Network Control toolkit (the
+> **This project is archived and does not accept contributions.** Issues and pull
+> requests are read-only. This guide is kept as a record of how the 1.x series was
+> developed, and as a starting point for anyone who maintains a fork. Where it
+> talks about pull requests, reviews, or releases, it describes the process before
+> archival.
+
+This guide covers the Tailscale Network Control toolkit (the
 `tailscale-network-control` repository).
-This project favors stability and trust over feature count, so contributions are
-reviewed with that bias.
+The project favored stability and trust over feature count, and contributions
+were reviewed with that bias.
 
 ## Project scope
 
@@ -22,8 +28,8 @@ Out of scope for 1.x (see [docs/Stability.md](docs/Stability.md)):
 - Breaking changes to the frozen CLI surface or the plan manifest schema major
   version.
 
-If you want one of the out-of-scope items, please open an issue to discuss it
-first rather than sending a large pull request.
+Out-of-scope items had to be discussed in an issue first rather than sent as a
+large pull request.
 
 ## Project layout
 
@@ -36,9 +42,11 @@ first rather than sending a large pull request.
 │   │   ├── feature_request.yml
 │   │   └── question.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── dependabot.yml
 │   └── workflows/
 │       ├── ci.yml
 │       └── release.yml
+├── .gitignore
 ├── VERSION
 ├── LICENSE
 ├── CHANGELOG.md
@@ -54,14 +62,23 @@ first rather than sending a large pull request.
 ├── diagnose.sh
 ├── disable-exit-node.sh
 ├── enable-exit-node.sh
+├── failover-connectors.sh
+├── failover-exit-node.sh
 ├── install.sh
+├── monitor-connectors.sh
 ├── restore-connector.sh
 ├── rollback.sh
 ├── policy/
+│   ├── README.md
 │   ├── app-connector.example.json
 │   └── default-ai-domains.json
 ├── scripts/
+│   ├── changelog_release_notes.py
 │   ├── check_docs_links.py
+│   ├── check_readme_parity.py
+│   ├── health_check.py
+│   ├── lib/
+│   │   └── common.sh
 │   ├── maintainer/
 │   │   └── apply-github-ruleset.sh
 │   ├── package.sh
@@ -69,6 +86,12 @@ first rather than sending a large pull request.
 │   ├── smoke-test.sh
 │   └── validation-e2e.sh
 ├── tests/
+│   ├── fixtures/
+│   │   ├── record_v130_golden.py
+│   │   └── v130_golden.json
+│   ├── test_docs.py
+│   ├── test_failover_scripts.py
+│   ├── test_health_check.py
 │   ├── test_maintainer_scripts.py
 │   ├── test_policy_tool.py
 │   ├── test_release_metadata.py
@@ -80,15 +103,38 @@ first rather than sending a large pull request.
 │   ├── Generic-VPS.md
 │   ├── Home-Mac-Exit-Node.md
 │   ├── Release-Checklist.md
+│   ├── Roadmap.md
 │   ├── Stability.md
 │   ├── Tailscale-API-mode.md
 │   ├── Troubleshooting.md
 │   ├── Uninstall.md
 │   ├── Validation-Matrix.md
 │   ├── WebARENA.md
+│   ├── design/
+│   │   ├── connector-failover-apply.md
+│   │   ├── metrics-collection.md
+│   │   ├── multi-fallback.md
+│   │   └── shared-shell-library.md
+│   ├── examples/
+│   │   ├── README.md
+│   │   ├── cron/
+│   │   │   └── failover.cron
+│   │   ├── launchd/
+│   │   │   └── com.tailscale-ai-egress.failover-exit-node.plist
+│   │   ├── openrc/
+│   │   │   ├── failover-exit-node
+│   │   │   ├── failover-exit-node.confd
+│   │   │   ├── monitor-connectors
+│   │   │   └── monitor-connectors.confd
+│   │   └── systemd/
+│   │       ├── failover-exit-node.service
+│   │       └── monitor-connectors.service
 │   └── maintainers/
 │       └── Branch-Protection.md
+├── examples/
+│   └── failover.env.example
 └── generated/
+    └── .gitkeep
 ```
 
 ## Development setup
@@ -108,20 +154,24 @@ python3 -m pip install ruff==0.9.10 mypy==1.15.0 'coverage[toml]==7.6.10'
 
 ## Running checks locally
 
-Run the same checks CI runs before opening a pull request:
+Run the same checks that CI ran:
 
 ```bash
 # 1. Shell syntax
 for f in bootstrap.sh check-client-routes.sh diagnose.sh disable-exit-node.sh \
-         enable-exit-node.sh install.sh restore-connector.sh rollback.sh \
-         scripts/smoke-test.sh scripts/package.sh scripts/validation-e2e.sh; do
+         enable-exit-node.sh failover-connectors.sh failover-exit-node.sh \
+         monitor-connectors.sh install.sh restore-connector.sh rollback.sh \
+         scripts/smoke-test.sh scripts/package.sh scripts/validation-e2e.sh \
+         scripts/maintainer/apply-github-ruleset.sh scripts/lib/common.sh; do
   bash -n "$f"
 done
 
 # 2. Shell lint
-shellcheck bootstrap.sh check-client-routes.sh diagnose.sh disable-exit-node.sh \
-  enable-exit-node.sh install.sh restore-connector.sh rollback.sh \
-  scripts/smoke-test.sh scripts/package.sh scripts/validation-e2e.sh
+shellcheck -x bootstrap.sh check-client-routes.sh diagnose.sh disable-exit-node.sh \
+  enable-exit-node.sh failover-connectors.sh failover-exit-node.sh \
+  monitor-connectors.sh install.sh restore-connector.sh rollback.sh \
+  scripts/smoke-test.sh scripts/package.sh scripts/validation-e2e.sh \
+  scripts/maintainer/apply-github-ruleset.sh scripts/lib/common.sh
 
 # 3. Python lint/type checks
 ruff check scripts tests
@@ -176,5 +226,5 @@ python3 scripts/check_readme_parity.py
 
 ## Reporting security issues
 
-Do not open a public issue for a vulnerability. Follow the process in
+There is no active reporting channel for this archived project. See
 [SECURITY.md](SECURITY.md).
