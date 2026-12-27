@@ -1,6 +1,11 @@
 # Design: multi-fallback exit nodes (Phase 6)
 
-**Status:** Design decision — under review; implementation gated on this
+> **Historical design record.** This design was implemented and released in v1.4.0
+> (design in PR #32, implementation in PR #33). No live-environment run of it is
+> recorded; see [Validation-Matrix.md](../Validation-Matrix.md). The text below keeps its
+> original wording.
+
+**Original status:** Design decision — under review; implementation gated on this
 design merging first (same docs-first discipline as
 [connector-failover-apply.md](connector-failover-apply.md)).
 **Tracking:** [Roadmap](../Roadmap.md) · governed by [Stability](../Stability.md)

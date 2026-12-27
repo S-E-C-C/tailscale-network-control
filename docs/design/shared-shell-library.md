@@ -1,6 +1,11 @@
 # Design: shared internal shell library (`scripts/lib/common.sh`)
 
-**Status:** Draft (skeleton landed; migration not started)
+> **Historical design record.** This design was only partly implemented. Phases 1 and 2
+> of the migration plan landed (PRs #2, #5, and #6) and were released in v1.2.0. Phases 3
+> to 5 had not started when the project was archived. The text below keeps its original
+> wording.
+
+**Original status:** Draft (skeleton landed; migration not started)
 **Tracking:** [Roadmap](../Roadmap.md) · governed by [Stability](../Stability.md)
 
 ## Problem

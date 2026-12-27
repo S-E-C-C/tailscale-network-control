@@ -1,6 +1,11 @@
 # Design: connector-failover apply mode (v1.3 flagship)
 
-**Status:** Design decision — scope committed (2026-07-16); implementation gated
+> **Historical design record.** This design was implemented and released in v1.3.0
+> (operator docs in PR #27, implementation in PRs #28 and #29). A live-tailnet switch
+> was not part of that release's validation; see the v1.3.0 validation notes in the
+> [CHANGELOG](../../CHANGELOG.md). The text below keeps its original wording.
+
+**Original status:** Design decision — scope committed (2026-07-16); implementation gated
 on the [Pre-implementation gate](#pre-implementation-gate)
 **Tracking:** [Roadmap](../Roadmap.md) · governed by [Stability](../Stability.md)
 

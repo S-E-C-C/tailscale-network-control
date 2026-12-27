@@ -1,8 +1,33 @@
 # Validation Matrix
 
-The combinations 1.x targets, and how each is verified. This is a living
-document: fill in the "Last validated" cells when you run a real check, and
-attach the captured artifacts.
+The combinations 1.x targeted, and how each was meant to be verified. While the
+project was maintained, this was a living document: the "Last validated" cells
+were to be filled in after a real check, with the captured artifacts attached.
+
+## Status at archival
+
+The project was archived in December 2026, before live-environment validation
+was completed. The entries marked _pending_ below are unchanged, and a pending
+entry is not a pass. The evidence in this repository is of four different kinds:
+
+| Kind | What exists | What it does not show |
+| --- | --- | --- |
+| Implemented functionality | The code released up to v1.4.0 (see the [CHANGELOG](../CHANGELOG.md)) | That a feature works on a particular VPS, client, or tailnet |
+| Automated tests, including mocked integration tests | Unit tests that replace `tailscale`, `gh`, and system commands with fakes and use a mocked Tailscale API | How the real commands and the real API behave |
+| Historical CI results | GitHub Actions runs of those tests on hosted Linux and macOS machines | Anything about a real connector host, client device, or tailnet |
+| Real VPS, client, and tailnet validation | **Incomplete.** No passing run is recorded | That any 1.x configuration works on real infrastructure |
+
+- The release validation log at the end of this page covers automated checks only,
+  lists the live runs as pending, and stops at v1.1.0. Nothing was recorded there
+  for v1.1.1 to v1.4.0.
+- The project history mentions a few checks on a machine with a real Tailscale
+  client, and none of them is a passing validation run. For v1.2.0, the
+  diagnostics were run for information only and exited with status 1 (commit
+  `911d7e7`). For v1.3.0 and v1.4.0, the `bootstrap.sh --dry-run` step of the
+  smoke test failed there (pull requests #31 and #34).
+- The tables were not extended for two later features: the distinct-tag connector
+  switch (v1.3.0), whose changelog entry says that a live-tailnet switch was not
+  validated, and the ordered multi-fallback list (v1.4.0).
 
 ## Legend
 
@@ -43,8 +68,8 @@ A ready-to-fill template is at the bottom of this page.
 | WebARENA | Supported Ubuntu/Debian image | Manual | _pending_ | See [WebARENA.md](WebARENA.md) |
 | Generic VPS | Ubuntu/Debian with public IPv4 | Manual | _pending_ | See [Generic-VPS.md](Generic-VPS.md) |
 
-Other Linux distributions (Fedora/CentOS/Alpine) are best-effort and not part of
-the 1.0 validated set.
+Other Linux distributions (Fedora/CentOS/Alpine) were best-effort and not part of
+the set targeted for 1.0 validation.
 
 ## Clients
 
@@ -67,7 +92,8 @@ the 1.0 validated set.
 
 ## What CI already covers
 
-These run on every push (no real infrastructure needed):
+While the project was maintained, these ran on every push (no real
+infrastructure needed):
 
 - Shell syntax (`bash -n`) and `shellcheck` for all entrypoints.
 - Python unit tests: policy parsing/merge/validate, plan/apply-plan/restore against a
@@ -82,8 +108,8 @@ These run on every push (no real infrastructure needed):
 - Credential-free smoke test, docs link check, packaging check, and syntax/lint
   coverage for the real-environment evidence collector.
 
-The Manual rows above are what remains for a human to confirm on real hardware
-before tagging a release.
+The Manual rows above are what remained for a human to confirm on real hardware.
+They were still pending at archival.
 
 ## Release validation log
 

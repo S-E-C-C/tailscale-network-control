@@ -5,9 +5,13 @@
 [![CI](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml/badge.svg)](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.4.0-blue)
-![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20POSIX%20shell-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20Bash-lightgrey)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-brightgreen)
 ![status](https://img.shields.io/badge/status-ARCHIVED-6b6f73)
+
+> **專案狀態：已封存。** 本 repository 已封存（archived），屬唯讀狀態，不再主動維護。v1.4.0 是最後發佈的版本。本專案沒有持續維護的計劃，也不承諾提供新功能、新版本、相容性更新或安全修正。程式碼、releases 和文件會保留作歷史參考，但不保證與現時版本的 Tailscale、作業系統或 VPS image 相容。實際影響見 [SUPPORT.md](SUPPORT.md) 和 [SECURITY.md](SECURITY.md)。
+
+> **封存時的驗證狀態。** 自動化測試以 fake commands 和 mocked Tailscale API 執行 1.x 的行為，CI 曾在 hosted Linux 和 macOS 機器上運行這些測試。真實 VPS、client 裝置和 live tailnet 上的驗證並未完成：[docs/Validation-Matrix.md](docs/Validation-Matrix.md) 內所有手動項目仍標示為 pending。依賴本工具組之前，請先檢視程式碼，並在你自己的環境測試。
 
 > `README.md` 是最新內容的主要來源。本中文文件使用香港繁體中文。
 
@@ -19,9 +23,7 @@ Tailscale 本身已提供裝置之間的安全私人存取——例如 Tailscale
 
 > **專案名稱。** 本專案已更名為 **Tailscale Network Control**，並改於 [`S-E-C-C/tailscale-network-control`](https://github.com/S-E-C-C/tailscale-network-control) 發佈，以反映更廣闊的範圍；下方的 clone 與下載指令均使用此 repository（GitHub 會把舊的 `F-e-u-e-r/tailscale-ai-egress` 路徑自動轉址）。部分內部、執行期與相容性相關的識別碼刻意保留歷史 `ai-egress` 名稱，以確保既有安裝仍可運作：service tags（`tag:ai-egress-*`）、預設 connector 名稱（`AI-Egress-*`）、狀態／安裝路徑（例如 `/opt/tailscale-ai-egress`、`/etc/sysctl.d/99-tailscale-ai-egress.conf`）、`AI_EGRESS_DOMAINS_FILE` 環境變數、`--version` 字串，以及 release 產物名稱 `tailscale-ai-egress-<version>.tar.gz`。
 
-> **專案狀態。** 本 repository 正準備封存（archive），不再計劃主動開發新功能。它仍可作為參考實作：其已驗證的路由、failover 與監察語意依然適用，而隨附的 AI 服務 domain 政策僅屬範例。未來工作會轉向更廣闊、不限於 AI 用途的安全網絡架構。
-
-> **Stable v1.x.** 1.0 的 command surface 已凍結，詳見 [docs/Stability.md](docs/Stability.md)；v1.1 新增 opt-in failover 與 health-monitoring helpers（`failover-exit-node.sh`、`monitor-connectors.sh`），不會改變原有 command surface。所有 entrypoint 都支援 `--version` 和 `--help`。
+> **Stable v1.x 介面。** 「Stable」指 1.0 的 command surface 已凍結（詳見 [docs/Stability.md](docs/Stability.md)），不代表本工具組已在 production 環境驗證。v1.1 新增 opt-in failover 與 health-monitoring helpers（`failover-exit-node.sh`、`monitor-connectors.sh`），不會改變原有 command surface。所有 entrypoint 都支援 `--version` 和 `--help`。
 
 ## 預設路徑
 
@@ -318,7 +320,7 @@ Gemini 和 Microsoft Copilot domains 沒有放入範例清單，因為它們可�
 
 兩個 diagnostics scripts 都使用 `[OK]`、`[WARN]`、`[FAIL]`。任何 `[FAIL]` 會用 exit code `1`；只有 warning 時 exit `0`，並在 stderr 印 summary。它們也支援 `--json`，輸出包含 `schema_version: 1`、`script`、`summary` 和 `checks`。
 
-`diagnose.sh` 目前用本專案的 tag convention `tag:ai-egress-*` 辨認 App Connector mode。自訂 connector tag 仍然可以運作，但這項 diagnostic check 會顯示 unknown，直到之後加入 custom-tag detection。
+`diagnose.sh` 會按以下次序決定要找哪個 connector tag：`--connector-tag`、`CONNECTOR_TAG` 環境變數、`generated/connector-identity.env`，最後才是 `tag:ai-egress-*` 命名慣例。使用自訂 tag 的主機，只要前三者其中之一指明該 tag，就能被辨認（v1.2.0 起支援）；否則這項檢查只會尋找 `tag:ai-egress-*`。
 
 ## Exit-Node Fallback
 
@@ -431,8 +433,8 @@ AI_EGRESS_DOMAINS_FILE=/path/to/domains.txt
 
 ## 文件
 
-- [docs/Stability.md](docs/Stability.md) — 1.x 凍結範圍與支援政策。
-- [docs/Roadmap.md](docs/Roadmap.md) — 1.2+／2.0 的非約束性規劃方向與封存狀態說明。
+- [docs/Stability.md](docs/Stability.md) — 1.x 相容性約定（歷史紀錄）。
+- [docs/Roadmap.md](docs/Roadmap.md) — 歷史 roadmap：已推出的項目，以及只停留在提案的項目。
 - [docs/Configuration.md](docs/Configuration.md) — environment variables 與建議 auth-key 設定。
 - [docs/Tailscale-API-mode.md](docs/Tailscale-API-mode.md) — Advanced policy automation 詳解。
 - [docs/Failover.md](docs/Failover.md) — 同區 connector failover。
@@ -440,6 +442,6 @@ AI_EGRESS_DOMAINS_FILE=/path/to/domains.txt
 - [docs/Uninstall.md](docs/Uninstall.md) — 完整移除與清理。
 - Provider notes：[AWS Lightsail](docs/AWS-Lightsail.md) · [WebARENA](docs/WebARENA.md) · [Generic VPS](docs/Generic-VPS.md) · [Home Mac exit node](docs/Home-Mac-Exit-Node.md)。
 - 專案：[CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [PRIVACY](PRIVACY.md) · [SUPPORT](SUPPORT.md) · [CONTRIBUTING](CONTRIBUTING.md) · [LICENSE](LICENSE)。
-- Release 流程：[docs/Release-Checklist.md](docs/Release-Checklist.md) · [docs/Validation-Matrix.md](docs/Validation-Matrix.md)。
+- 歷史 release 流程：[docs/Release-Checklist.md](docs/Release-Checklist.md)。封存時的驗證狀態：[docs/Validation-Matrix.md](docs/Validation-Matrix.md)。
 
 **Fork：** 已發佈的指令使用 `S-E-C-C/tailscale-network-control`。如果你 fork 或改名 repo，請一併更新 `README.md`、`docs/` 和 `install.sh`。

@@ -1,5 +1,8 @@
 # Release Checklist
 
+> **Historical process.** The project is archived and no further releases are
+> planned. This checklist is kept as a record of how the 1.x releases were cut.
+
 Steps to cut a `vX.Y.Z` release. Most checks are automated by CI and the
 `scripts/smoke-test.sh` sequence; this list is the human-facing gate.
 

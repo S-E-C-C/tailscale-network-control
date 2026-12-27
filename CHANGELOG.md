@@ -13,8 +13,22 @@ both Python CLIs report it with `--version`.
 
 ## [Unreleased]
 
+The project is archived. These changes are on `main` only, and no release is
+planned for them.
+
 ### Changed
 
+- **Archived status and validation disclosures (documentation).** The READMEs, SUPPORT,
+  SECURITY, CONTRIBUTING, Stability, Roadmap, and Release-Checklist now describe an archived
+  project: no active maintenance, no support channel, and no promise of further releases,
+  compatibility updates, or security fixes. The READMEs and
+  [Validation-Matrix](docs/Validation-Matrix.md) state that validation on real VPS hosts,
+  clients, and tailnets was incomplete at archival. The manual entries stay pending, which also
+  applies to the "tested provider/client matrix" that the 1.0.0 entry below names as a goal.
+  Corrected along the way: the `diagnose.sh` custom-tag description, the status of three design
+  documents, the file layout and check commands in CONTRIBUTING, the shell badge (Bash, not POSIX
+  shell), the tag in Stability's install example, and the v1.1.1 link. No script, test, workflow,
+  or release artifact changed.
 - **Repositioned as Tailscale Network Control (documentation).** The public-facing docs now
   present the project as a general selective-routing / health-aware-failover / monitoring
   companion for Tailscale rather than an AI-specific tool. The bundled `common` domain pack
@@ -26,7 +40,9 @@ both Python CLIs report it with `--version`.
   domains (a contents change explicitly allowed by [Stability](docs/Stability.md)); there is
   no CLI, JSON-schema, or routing-engine change. Internal identifiers (`tag:ai-egress-*`,
   `AI-Egress-*`, `AI_EGRESS_DOMAINS_FILE`, `policy/default-ai-domains.json`, `--version`
-  strings, the repository URL) are unchanged for compatibility.
+  strings) are unchanged for compatibility. The repository was later renamed to
+  `S-E-C-C/tailscale-network-control`: documentation links use the new path, and `install.sh`
+  keeps the former one, which GitHub redirects.
 
 ## [1.4.0] - 2026-09-08
 
@@ -309,6 +325,9 @@ both Python CLIs report it with `--version`.
 
 ## [1.1.1] - 2026-07-08
 
+There is no v1.1.1 tag or GitHub release. These changes were merged to `main` in
+pull request #1 and first released in v1.2.0.
+
 Patch release: correctness, consistency, and hardening fixes from an external
 review. No CLI surface changes; every entrypoint and both Python CLIs keep their
 1.1 behavior and flags.
@@ -512,6 +531,6 @@ are summarized from project history.
 [1.4.0]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.4.0
 [1.3.0]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.3.0
 [1.2.0]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.2.0
-[1.1.1]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.1.1
+[1.1.1]: https://github.com/S-E-C-C/tailscale-network-control/pull/1
 [1.1.0]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.1.0
 [1.0.0]: https://github.com/S-E-C-C/tailscale-network-control/releases/tag/v1.0.0

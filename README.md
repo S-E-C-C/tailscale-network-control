@@ -5,9 +5,22 @@ Languages: English | [繁體中文（香港）](README.zh-HK.md)
 [![CI](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml/badge.svg)](https://github.com/S-E-C-C/tailscale-network-control/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.4.0-blue)
-![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20POSIX%20shell-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Linux%20VPS%20%C2%B7%20Bash-lightgrey)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-brightgreen)
 ![status](https://img.shields.io/badge/status-ARCHIVED-6b6f73)
+
+> **Project status: archived.** This repository is archived, read-only, and no longer actively
+> maintained. v1.4.0 is the last published release. Active maintenance is not planned, and no new
+> features, releases, compatibility updates, or security fixes are promised. The code, releases,
+> and documentation remain available as historical references; they do not guarantee
+> compatibility with current versions of Tailscale, operating systems, or VPS images. See
+> [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md) for what that means in practice.
+
+> **Validation status at archival.** Automated tests exercise the 1.x behavior with fake commands
+> and a mocked Tailscale API, and CI ran them on hosted Linux and macOS machines. Validation on
+> real VPS hosts, client devices, and live tailnets was not completed: every manual entry in
+> [docs/Validation-Matrix.md](docs/Validation-Matrix.md) is still marked pending. Review the code
+> and test it in your own environment before you rely on it.
 
 A lightweight companion toolkit for Tailscale — adding **selective routing, health-aware
 failover, and network usage visibility** to tailnets used for secure private access.
@@ -41,14 +54,7 @@ project-name note below).
 > `AI_EGRESS_DOMAINS_FILE` environment variable, `--version` strings, and the
 > `tailscale-ai-egress-<version>.tar.gz` release-artifact name.
 
-> **Project status.** This repository is being prepared for archival and is no longer
-> planned for active feature development. It remains useful as a reference
-> implementation: its validated routing, failover, and monitoring semantics stay relevant,
-> and the bundled AI-service domain policy is only an example. Future work is moving toward
-> a broader secure-networking architecture that is not constrained to an AI-specific use
-> case.
-
-> **Stable v1.x.** The 1.0 command surface is frozen — see [docs/Stability.md](docs/Stability.md); v1.1 adds opt-in failover and health-monitoring helpers (`failover-exit-node.sh`, `monitor-connectors.sh`) without changing it. Every entrypoint supports `--version` and `--help`. Licensed under [MIT](LICENSE). New here? Jump to [Which Mode Should I Use?](#which-mode-should-i-use) and the [Quick Start](#quick-start).
+> **Stable v1.x interface.** "Stable" means that the 1.0 command surface is frozen (see [docs/Stability.md](docs/Stability.md)), not that the toolkit was validated in production. v1.1 added opt-in failover and health-monitoring helpers (`failover-exit-node.sh`, `monitor-connectors.sh`) without changing it. Every entrypoint supports `--version` and `--help`. Licensed under [MIT](LICENSE). New here? Jump to [Which Mode Should I Use?](#which-mode-should-i-use) and the [Quick Start](#quick-start).
 
 ## Default Path
 
@@ -370,7 +376,7 @@ It checks every IPv4 A record for the selected domains and reports whether they 
 
 Both diagnostic scripts use `[OK]`, `[WARN]`, and `[FAIL]`. Any `[FAIL]` exits with status `1`; warnings alone exit `0` and print a summary to stderr. For scripted support, both scripts also support `--json`; JSON output includes `schema_version: 1`, `script`, `summary`, and `checks`.
 
-`diagnose.sh` currently recognizes App Connector mode by the project tag convention `tag:ai-egress-*`. Custom connector tags can still work, but this diagnostic check will report them as unknown until custom-tag detection is added.
+`diagnose.sh` decides which connector tag to look for in this order: `--connector-tag`, the `CONNECTOR_TAG` environment variable, `generated/connector-identity.env`, then the `tag:ai-egress-*` naming convention. A host with a custom tag is recognized when one of the first three names that tag (since v1.2.0); otherwise the check looks only for `tag:ai-egress-*`.
 
 ## Exit-Node Fallback
 
@@ -484,8 +490,8 @@ See [SECURITY.md](SECURITY.md) for the full security model. Highlights:
 
 ## Documentation
 
-- [docs/Stability.md](docs/Stability.md) — what is frozen in 1.x and the support policy.
-- [docs/Roadmap.md](docs/Roadmap.md) — non-binding planned direction for 1.2+ and 2.0.
+- [docs/Stability.md](docs/Stability.md) — the 1.x compatibility contract (historical).
+- [docs/Roadmap.md](docs/Roadmap.md) — historical roadmap: what shipped, and what was only proposed.
 - [docs/Configuration.md](docs/Configuration.md) — environment variables and recommended auth-key settings.
 - [docs/Tailscale-API-mode.md](docs/Tailscale-API-mode.md) — Advanced policy automation in depth.
 - [docs/Failover.md](docs/Failover.md) — same-region connector failover.
@@ -493,6 +499,6 @@ See [SECURITY.md](SECURITY.md) for the full security model. Highlights:
 - [docs/Uninstall.md](docs/Uninstall.md) — complete removal and cleanup.
 - Provider notes: [AWS Lightsail](docs/AWS-Lightsail.md) · [WebARENA](docs/WebARENA.md) · [Generic VPS](docs/Generic-VPS.md) · [Home Mac exit node](docs/Home-Mac-Exit-Node.md).
 - Project: [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [PRIVACY](PRIVACY.md) · [SUPPORT](SUPPORT.md) · [CONTRIBUTING](CONTRIBUTING.md) · [LICENSE](LICENSE).
-- Release process: [docs/Release-Checklist.md](docs/Release-Checklist.md) · [docs/Validation-Matrix.md](docs/Validation-Matrix.md).
+- Historical release process: [docs/Release-Checklist.md](docs/Release-Checklist.md). Validation status at archival: [docs/Validation-Matrix.md](docs/Validation-Matrix.md).
 
 **Forking:** the published commands use `S-E-C-C/tailscale-network-control`. If you fork or rename the repo, update `README.md`, `docs/`, and `install.sh` together.

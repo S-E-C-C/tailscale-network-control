@@ -1,12 +1,11 @@
 # Roadmap
 
-> **Project status.** This repository is being prepared for archival (see the README) and
-> is no longer planned for active feature development. This roadmap is retained for
-> historical context. Future work is moving toward a broader secure-networking architecture
-> that is not constrained to an AI-specific use case.
+> **Project status.** This repository is archived and no longer actively maintained (see the
+> [README](../README.md)). This roadmap is kept for historical context: it records what
+> shipped and what was only proposed. Nothing under "Next" or "Later" is scheduled or promised.
 
-This is a **non-binding** planning document for direction beyond v1.4.0. It does
-not promise dates or delivery. The binding contract is [Stability](Stability.md):
+This was a **non-binding** planning document for direction beyond v1.4.0. It did
+not promise dates or delivery. The compatibility contract is [Stability](Stability.md):
 within 1.x nothing under its "Frozen surface" changes incompatibly, and GUI /
 provider provisioning / telemetry / additional proxy protocols stay out of scope.
 
@@ -122,6 +121,9 @@ kept for the record.
 
 ## Next (`1.x additive-safe`)
 
+_Status at archival: monitoring integration shipped in v1.2.0. The shared shell
+library stopped after its first helper, and the other helpers were not migrated._
+
 - **Monitoring integration.** `1.x additive-safe`.
   Step 1 (**done**): per-connector counters + liveness in the monitor's `--json`
   (`metrics` object) and an append-only `[metrics]` text line, plus a
@@ -143,8 +145,9 @@ kept for the record.
   the duplicated `read_line` / `run_root` / identity helpers into
   `scripts/lib/common.sh` incrementally, one consumer at a time, with parity
   tests — see [design/shared-shell-library.md](design/shared-shell-library.md).
-  The skeleton (location + source-only guard + naming convention) has landed;
-  the migration is deliberately a separate, parity-tested effort.
+  The skeleton (location + source-only guard + naming convention) and the first
+  helper (`ai_egress_run_root`, PRs #5/#6) have landed; the rest of the migration
+  was deliberately a separate, parity-tested effort.
   *Acceptance (per design doc):* each migrated helper has a parity test, migrated
   consumers keep identical `--version`/`--help`/dry-run output, and the full
   suite stays green.
@@ -152,6 +155,8 @@ kept for the record.
 ---
 
 ## Later — v2.0 (`2.0-only`)
+
+_Status at archival: not started._
 
 - **Unified `ai-egress <subcommand>` CLI multiplexer.** Changes the command
   surface, so major-only.

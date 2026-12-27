@@ -1,43 +1,44 @@
 # Security Policy
 
+> **This project is archived and no longer receives security fixes.** No version is
+> supported, and no response to a vulnerability report is promised. The sections after
+> "Reporting a Vulnerability" describe how the released 1.x versions behave and are kept for
+> reference.
+
 This project bootstraps a personal Tailscale App Connector (selective domain egress) on
 infrastructure you control. It is designed to be safe by default: manual policy setup is the
 primary path, and policy automation is Advanced Mode only.
 
 ## Supported Versions
 
-Security fixes target the latest released 1.x version. Please reproduce on the
-latest tag before reporting.
+No version is supported. v1.4.0 is the last published release, and no security
+fixes are promised for it or for any earlier version.
 
 | Version | Supported |
 | --- | --- |
-| 1.x (latest) | Yes |
+| 1.x (including v1.4.0) | No |
 | < 1.0 (pre-release) | No |
 
 ## Reporting a Vulnerability
 
-Please do not open a public issue for security problems.
+There is no active reporting channel. GitHub's private vulnerability reporting
+requires a repository that is not archived, so the "Report a vulnerability" form
+that this page used to point to is not available, and issues and pull requests
+are read-only.
 
-Report privately using GitHub's **"Report a vulnerability"** flow:
+If you find a security problem in this toolkit:
 
-- https://github.com/S-E-C-C/tailscale-network-control/security/advisories/new
+- Do not wait for a fix or an acknowledgement from this project.
+- Check what it means for your own deployment, then stop using the affected part
+  or patch it in a fork. The code is [MIT licensed](LICENSE).
+- If you publish your findings, include the version (`./bootstrap.sh --version`
+  or any entrypoint `--version`), the impact, and a remediation, so that people
+  who still run the toolkit can act on them.
+- Do not include live secrets (auth keys, API tokens, OAuth client secrets). The
+  toolkit redacts known token patterns from its own output, but please
+  double-check anything you paste.
 
-When reporting, include:
-
-- The version (`./bootstrap.sh --version` or any entrypoint `--version`).
-- A description of the issue and its impact.
-- Steps to reproduce, ideally with redacted output.
-- Any suggested remediation.
-
-Do not include live secrets (auth keys, API tokens, OAuth client secrets) in
-your report. The toolkit redacts known token patterns from its own output, but
-please double-check anything you paste.
-
-You can expect an acknowledgement on a best-effort basis. Because this is a
-community project with no commercial backing, there is no guaranteed response
-time, but credible reports are taken seriously and triaged as quickly as
-practical. Coordinated disclosure is appreciated: please give a reasonable
-window for a fix before any public write-up.
+A vulnerability in Tailscale itself should be reported to Tailscale.
 
 ## What This Tool Does
 
